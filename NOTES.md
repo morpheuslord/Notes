@@ -7,3 +7,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 - **13:30** · _Todo_ — Learn git properly. Or at least pretend to.
 - **13:31** · _Mood_ — Feeling caffeinated. Probably because of instant ramen.
 - **13:32** · _Shower thought_ — Somewhere an octopus is writing notes about me.
+- **13:35** · _Todo_ — Learn Vim properly. Or at least pretend to.

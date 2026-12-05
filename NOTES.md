@@ -10,3 +10,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 - **13:35** · _Todo_ — Learn Vim properly. Or at least pretend to.
 - **15:00** · _Mood_ — Current status: sleepy, powered by cereal at midnight.
 - **18:00** · _Todo_ — Drink water. Feel mildly concerned.
+- **21:00** · _Todo_ — Apologise to the Wi-Fi router.

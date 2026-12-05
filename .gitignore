@@ -1,0 +1,3 @@
+.notebot.env
+logs/
+__pycache__/

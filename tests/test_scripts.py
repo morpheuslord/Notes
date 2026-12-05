@@ -305,6 +305,17 @@ class InstallScriptTests(ScriptTestCase):
         self.assertEqual(len(self.remote_commits()), 1)
         self.assertIn("pushed to origin/main", (self.work / "logs" / "notebot.log").read_text())
 
+    def test_works_when_scripts_lost_their_exec_bit(self):
+        # Happens when the repo was committed from a filesystem git can't track modes on.
+        for script in ("install.sh", "commit.sh"):
+            (self.work / "scripts" / script).chmod(0o644)
+        result = subprocess.run(["bash", str(self.work / "scripts" / "install.sh")], cwd=self.tmp,
+                                env=self.env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        command = self.our_lines()[0].split(" * * * ", 1)[1]
+        subprocess.run(["/bin/sh", "-c", command], env=self.env, cwd=str(self.tmp), check=True, timeout=60)
+        self.assertEqual(len(self.remote_commits()), 1)
+
     def test_https_github_remote_is_switched_to_ssh(self):
         self.make_bare("someone/notes.git")
         for url in ("https://github.com/someone/notes.git", "https://user:token@github.com/someone/notes"):
@@ -362,7 +373,7 @@ class InstallScriptTests(ScriptTestCase):
     def test_failing_ssh_blocks_install(self):
         result = self.install(extra_env={"FAKE_SSH_FAIL": "1"})
         self.assertEqual(result.returncode, 1)
-        self.assertIn("cron won't be able to push", result.stderr)
+        self.assertIn("the push check failed", result.stderr)
         self.assertEqual(self.crontab_lines(), [])
 
     def test_ssh_check_runs_without_the_agent_like_cron_does(self):

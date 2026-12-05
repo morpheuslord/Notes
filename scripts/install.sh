@@ -101,16 +101,17 @@ save_ssh_key() {
 }
 
 # Cron has no ssh-agent, so test the connection the same way cron will see it.
+# The script is run through bash so it works even if the exec bit got lost.
 check_ssh() {
     (( CHECK_SSH )) || return 0
-    env -u SSH_AUTH_SOCK "$COMMIT_SCRIPT" --check \
-        || die "cron won't be able to push. Use a key without a passphrase (--key PATH) or see the README"
+    env -u SSH_AUTH_SOCK bash "$COMMIT_SCRIPT" --check \
+        || die "the push check failed (see above). If it's SSH, the key may need a passphrase cron can't type: use --key PATH, or see the README"
 }
 
 update_crontab() {
     local current job
     current="$(crontab -l 2>/dev/null || true)"
-    job="$MINUTE $HOURS * * * $(printf '%q' "$COMMIT_SCRIPT") >> $(printf '%q' "$LOG_FILE") 2>&1 $MARKER"
+    job="$MINUTE $HOURS * * * bash $(printf '%q' "$COMMIT_SCRIPT") >> $(printf '%q' "$LOG_FILE") 2>&1 $MARKER"
     {
         # Keep every other job, drop our old line (matched by the marker at the end).
         [[ -z "$current" ]] || printf '%s\n' "$current" \
@@ -134,12 +135,11 @@ main() {
     save_ssh_key
     check_ssh
     mkdir -p "$(dirname -- "$LOG_FILE")"
-    chmod +x "$COMMIT_SCRIPT"
     update_crontab
 
     log "Installed: runs at minute $MINUTE of hours $HOURS, every day."
     log "Log file:  $LOG_FILE"
-    log "Run once now with: $COMMIT_SCRIPT"
+    log "Run once now with: bash $COMMIT_SCRIPT"
 }
 
 main "$@"

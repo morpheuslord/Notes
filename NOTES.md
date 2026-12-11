@@ -55,3 +55,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 ## 2026-12-11
 
 - **09:00** · _Fun fact_ — Honey can keep for a very long time if it stays sealed.
+- **12:00** · _Fun fact_ — Bananas are berries. Strawberries are not.

@@ -71,3 +71,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 ## 2026-12-13
 
 - **09:00** · _Dev log_ — Today I refactored regex and felt confused.
+- **12:00** · _Dev log_ — Git gave me an error message I can only describe as rude.

@@ -99,3 +99,7 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 - **15:00** · _Fun fact_ — Octopuses have three hearts.
 - **18:00** · _Dev log_ — Wrote a for loop. It looped. Success.
 - **21:00** · _Dev log_ — Today I debugged a for loop and felt proud.
+
+## 2026-12-17
+
+- **09:00** · _Fun fact_ — `python3 -m http.server` serves the current folder over HTTP.

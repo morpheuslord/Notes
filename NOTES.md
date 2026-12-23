@@ -151,3 +151,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 ## 2026-12-23
 
 - **09:00** · _Breaking news_ — Local developer renamed a cardboard box. Witnesses say it went fine.
+- **12:00** · _Todo_ — Learn Docker properly. Or at least pretend to.

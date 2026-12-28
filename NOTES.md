@@ -192,3 +192,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 
 - **09:00** · _Mood_ — Feeling sleepy. Probably because of pancakes.
 - **12:00** · _Dev log_ — Today I made friends with the terminal and felt slightly damp.
+- **15:00** · _Fun fact_ — `python3 -m http.server` serves the current folder over HTTP.

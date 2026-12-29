@@ -199,3 +199,4 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 ## 2026-12-29
 
 - **09:00** · _Fun fact_ — `git switch -` takes you back to the branch you were just on.
+- **12:00** · _Shower thought_ — Every my keyboard is a rubber duck if you talk to it hard enough.

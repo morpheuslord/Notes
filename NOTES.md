@@ -195,3 +195,7 @@ Random notes, written by a bot, five times a day. No AI, just chaos.
 - **15:00** · _Fun fact_ — `python3 -m http.server` serves the current folder over HTTP.
 - **18:00** · _Mood_ — Mood: a capybara holding the toaster.
 - **21:00** · _Fun fact_ — Octopuses have three hearts.
+
+## 2026-12-29
+
+- **09:00** · _Fun fact_ — `git switch -` takes you back to the branch you were just on.
